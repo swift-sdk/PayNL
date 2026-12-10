@@ -26,8 +26,23 @@ public extension PayNL.TGU {
             public let values: [String: URL]
 
             public init(from decoder: Decoder) throws {
-                let raw = try [String: String?](from: decoder)
-                self.values = raw.compactMapValues { $0.flatMap(URL.init(string:)) }
+                // Plain strings in status responses; tolerate `{ "href": … }`
+                // objects or other shapes (exchange bodies carry the whole
+                // order) instead of failing the order over its links.
+                let raw = (try? [String: JSONValue](from: decoder)) ?? [:]
+                self.values = raw.compactMapValues { value in
+                    switch value {
+                    case .string(let text):
+                        return URL(string: text)
+                    case .object(let fields):
+                        if case .string(let text)? = fields["href"] ?? fields["url"] {
+                            return URL(string: text)
+                        }
+                        return nil
+                    default:
+                        return nil
+                    }
+                }
             }
 
             public var status: URL? { values["status"] }

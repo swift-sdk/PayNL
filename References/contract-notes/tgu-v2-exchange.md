@@ -1,6 +1,6 @@
 # TGU order exchange calls: contract notes and limitations
 
-Status: documentation only. No exchange parsing or signature verification in the SDK yet, and no live exchange observed.
+Status: SDK support in `PayNL.TGU.Exchange` (decode, `Signature` verify, `Reply`), covered by fixtures in `t_paynl`. No live exchange observed yet.
 Reviewed: 2026-12-10.
 
 ## What PAY. sends
@@ -72,7 +72,8 @@ Not documented on these pages: refunds (often cited as -81/-82), 90/97/98, -63. 
 
 ## Open gaps
 
-- SDK: a typed `Exchange` payload (decoding the envelope into the existing `TGU.Order`) and `verify(body:headers:secret:)`.
+- Signature verification uses CryptoKit; on platforms without it `verify` throws `.unavailable` (add swift-crypto when a Linux consumer needs it).
+- `Order.Links` now tolerates non-string link values (`{"href": …}` objects are read, others dropped) so a full order in an exchange body cannot fail on its links.
 - Confirm against a test-environment order: method, `Content-Type`, which algorithm the header carries for our sales location, and that v2 orders produce this envelope.
 
 ## Sources

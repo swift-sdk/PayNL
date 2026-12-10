@@ -107,7 +107,8 @@ func run() async throws {
     try await runTGUv2ContractTests()
     try await runGMSServicesTests()
     try runWireKeyConvergenceTests()
-    print("PayNL Idefix, GMS services, and TGU order fixtures: PASS")
+    try runTGUExchangeTests()
+    print("PayNL Idefix, GMS services, TGU order and exchange fixtures: PASS")
 }
 
 try await run()

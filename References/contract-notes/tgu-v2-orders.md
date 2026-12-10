@@ -25,12 +25,13 @@ Reviewed: 2026-11-11.
 - Provider-specific payment-method input unions are intentionally represented as `JSONValue`, not fictional universal typed fields; add separate typed cases after verifying each method's v2 contract.
 - No live order has been created in this pass. No customer data or credentials are stored in these notes.
 - Do not infer all `Order.Output` properties are mandatory or that all payment links contain a redirect.
+- Exchange calls (status-change callbacks), their reply format, signing and status codes: [tgu-v2-exchange.md](tgu-v2-exchange.md).
 
 ## Opt-in live test
 
 The `t_paynl_live` executable retains its existing read-only default. An explicit `--tgu-v2-test-create` argument instead creates exactly one 150-minor-unit EUR order with `Pay-Environment: test`, checks the response test flag and HTTPS redirect, and retrieves the order status.
 
-Required environment values: `PAYNL_API_AT`, `PAYNL_API_TOKEN`, and `PAYNL_TGU_SERVICE_ID`. The latter must identify the intended PAY. sales location. The test uses Basic authentication and generates a unique synthetic order reference. It does not open the checkout link or initiate payment completion. Do not use production-mode fallback for this probe.
+Required environment values: `PAYNL_API_AT`, `PAYNL_API_TOKEN`, and `PAYNL_SERVICE_ID`. The latter must identify the intended PAY. sales location. The test uses Basic authentication and generates a unique synthetic order reference. It does not open the checkout link or initiate payment completion. Do not use production-mode fallback for this probe.
 
 Command after configuring the environment: `with_dev_environment swift run t_paynl_live --tgu-v2-test-create`.
 

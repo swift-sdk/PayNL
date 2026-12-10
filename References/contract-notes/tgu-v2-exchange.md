@@ -1,6 +1,6 @@
 # TGU order exchange calls: contract notes and limitations
 
-Status: SDK support in `PayNL.TGU.Exchange` (decode, `Signature` verify, `Reply`), covered by fixtures in `t_paynl`. Live-observed 2026-12-10 (test mode, v2 orders, sales location method SIGNED JSON POST): POST calls carrying the envelope below decode with `Exchange.decode`, one per status change (pending, pending, paid), and `{"result": true}` ends the retries. Whether they carry signature headers is still to be confirmed.
+Status: SDK support in `PayNL.TGU.Exchange` (decode, `Signature` verify, `Reply`), covered by fixtures in `t_paynl`. Live-observed 2026-12-10 (test mode, v2 orders, sales location method SIGNED JSON POST): POST calls carrying the envelope below decode with `Exchange.decode`, one per status change (pending, pending, paid), and `{"result": true}` ends the retries. They are signed: `signature-keyid` is the AT code (the secret is the API token), `signature-algorithm` SHA512, and `Signature.verify` accepts them.
 Reviewed: 2026-12-10.
 
 ## What PAY. sends

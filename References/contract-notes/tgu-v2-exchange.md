@@ -46,7 +46,7 @@ Configured per sales location ("Repeat call"). PAY. recommends 6 times within 2 
 Enable "SIGNED JSON POST" (method ID 4) on the sales location. Headers:
 
 - `signature-method`: `HMAC` (the only method).
-- `signature-algorithm`: the hash. The docs disagree: the TGU sample shows `SHA512`, another sample `SHA256`, and the PHP reference defaults to `sha256`. Read the header; do not assume.
+- `signature-algorithm`: the hash. The docs disagree (SHA512 in the TGU sample, SHA256 elsewhere); observed 2026-12-10 for our sales location: `SHA512`. The SDK reads the header and accepts either.
 - `signature-keyid`: which secret signed it, an SL code (`SL-1234-1234`) or AT code (`AT-1234-1234`), depending on which created the object.
 - `signature`: hex HMAC digest.
 

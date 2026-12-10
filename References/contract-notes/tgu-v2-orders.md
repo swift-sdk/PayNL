@@ -1,6 +1,6 @@
 # TGU order API v2: contract coverage and limitations
 
-Status: implementation and fixtures only. Not yet live-verified against PAY. v2.
+Status: live-verified 2026-12-10 against PAY. test mode: order create (HTTPS checkout link) and status read back (PENDING) with Basic AT-code credentials.
 Reviewed: 2026-11-11.
 
 ## Version boundary
